@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ============================================================
+  GUÍA RÁPIDA PARA LEER ESTE ARCHIVO
+  El archivo tiene 3 partes:
+    1) <style>  = el DISEÑO (colores, tamaños, tipografías)
+    2) <body>   = el CONTENIDO (textos, fotos, botones)
+    3) <script> = el FUNCIONAMIENTO (menú del celular, formulario)
+
+  Busco los carteles que dicen "EDITAR AQUÍ": ahí es donde
+  tenés que cambiar cosas. Todo lo demás conviene no tocarlo.
+  Los comentarios (como este) no se ven en la página.
+============================================================= -->
+
+<!-- EDITAR AQUÍ: título que aparece en la pestaña del navegador y en Google -->
+<title>Lele Estetica | Color y corte especial</title>
+<meta name="description" content="Estética capilar especializada en tinturas y cortes especiales. Reservá tu turno.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* ===== EDITAR AQUÍ: COLORES =====
+     Cambiando un código de color acá, cambia en TODA la página.
+     Podés buscar códigos en google: "selector de color". */
+  :root{
+    --blanco:#FCFCFF;   /* blanco plateado del cromo */
+    --hielo:#F1F3FF;    /* fondo lavanda azulado muy claro */
+    --celeste:#C1CEFF;  /* reflejo plateado azulado */
+    --azul:#173FEA;     /* azul eléctrico del emblema */
+    --violeta:#5946C8;  /* violeta azulado del cromo */
+    --intermedio:#6179E8; /* tono intermedio entre azul y violeta */
+    --texto:#18204C;    /* tinta índigo para conservar legibilidad */
+    --azul-metalizado:linear-gradient(115deg,#102CBB 0%,#1F50F2 38%,#5A72E8 66%,#5543C2 100%);
+
+    /* EDITAR AQUÍ: TIPOGRAFÍAS (display = títulos, texto = párrafos) */
+    --display:"Barlow Condensed","Arial Narrow",sans-serif;
+    --fuente-texto:"Barlow",Arial,sans-serif;
+  }
+
+  /* ----- Base: reglas generales (no hace falta tocar) ----- */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--fuente-texto);font-size:1.05rem;line-height:1.6;color:var(--texto);background:var(--blanco)}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--texto);outline-offset:3px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px} /* ancho máximo del contenido */
+
+  /* ----- Barra de menú ----- */
+  header{position:absolute;inset:0 0 auto 0;z-index:10}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;position:relative}
+  nav .logo{font-family:var(--display);font-weight:700;font-size:1.3rem;letter-spacing:.04em;color:var(--blanco);text-decoration:none}
+  nav ul{display:flex;gap:28px;list-style:none}
+  nav ul a{color:var(--blanco);text-decoration:none;font-weight:500;font-size:.95rem;border-bottom:1px solid transparent}
+  nav ul a:hover{border-color:var(--celeste)}
+  .burger{display:none;background:none;border:2px solid var(--blanco);color:var(--blanco);padding:6px 14px;font:inherit;font-weight:500;cursor:pointer}
+
+  /* ----- Portada ----- */
+  .hero{background:var(--azul-metalizado);color:var(--blanco);min-height:100vh;display:flex;align-items:flex-end;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:auto 0 0;height:72px;background:linear-gradient(180deg,transparent,var(--blanco));z-index:1;pointer-events:none}
+  .hero::after{content:"";position:absolute;right:-8%;top:0;bottom:0;width:38%;background:linear-gradient(145deg,#1734B8,#5946C8 55%,#1734B8);transform:skewX(-8deg)} /* franja violeta azulada con brillo */
+  .hero .wrap{position:relative;z-index:2;padding-top:140px;padding-bottom:64px;width:100%}
+  .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(4rem,14vw,11rem);line-height:.86;text-transform:uppercase;text-shadow:0 1px 0 rgba(255,255,255,.2),0 3px 12px rgba(24,32,76,.18)} /* brillo cromado muy leve */
+  .hero p.sub{font-size:1.25rem;max-width:30ch;margin-top:28px;color:var(--hielo)}
+  .ficha{display:flex;flex-wrap:wrap;margin-top:48px;border-top:1px solid rgba(255,255,255,.4)}
+  .ficha div{flex:1 1 180px;padding:16px 24px 0 0}
+  .ficha dt{font-size:.85rem;color:var(--celeste)}
+  .ficha dd{font-family:var(--display);font-size:1.6rem;font-weight:700}
+  .btn{display:inline-block;margin-top:36px;padding:14px 30px;background:linear-gradient(145deg,#FFFFFF,#E8EEF9);color:var(--azul);font:inherit;font-weight:500;text-decoration:none;border:1px solid rgba(255,255,255,.72);box-shadow:0 2px 8px rgba(24,32,76,.18);cursor:pointer;transition:background .2s,color .2s}
+  .btn:hover{background:var(--intermedio);color:var(--blanco)}
+
+  /* ----- Secciones ----- */
+  section{padding:96px 0} /* espacio arriba y abajo de cada sección */
+  section.suave{background:linear-gradient(180deg,var(--blanco) 0%,var(--hielo) 18%,var(--hielo) 82%,var(--blanco) 100%)}
+  h2{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,6vw,4.5rem);line-height:.95;text-transform:uppercase;color:var(--azul);margin-bottom:40px}
+  .dos{display:grid;grid-template-columns:1fr 1.4fr;gap:56px;align-items:start} /* foto a la izquierda, texto a la derecha */
+  .dos p+p{margin-top:1em}
+  .retrato{aspect-ratio:4/5;background:transparent;display:grid;place-items:center;color:var(--blanco);font-family:var(--display);font-size:1.2rem;text-align:center;padding:0}
+  .retrato img{width:100%;height:100%;object-fit:contain;display:block}
+
+  /* ----- Servicios ----- */
+  .servicios{list-style:none;border-top:2px solid var(--violeta)}
+  .servicios li{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--celeste)}
+  .servicios strong{font-family:var(--display);font-size:1.7rem;font-weight:700}
+  .servicios .precio{font-family:var(--display);font-size:1.4rem;font-weight:700;color:var(--violeta);white-space:nowrap}
+  .domicilio-nota{margin-top:24px;font-weight:500;color:var(--texto)}
+
+  /* ----- Galería ----- */
+  .galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:16px} /* 3 columnas; cambiá el 3 por 2 o 4 */
+  .galeria figure{aspect-ratio:3/4;background:var(--hielo);overflow:hidden;position:relative}
+  .galeria figure:nth-child(2){background:var(--intermedio)}
+  .galeria figure:nth-child(4){background:var(--azul)}
+  .galeria figure:nth-child(5){background:var(--violeta)}
+  .galeria img{width:100%;height:100%;object-fit:cover;display:block}
+  .galeria figure:not(:nth-child(2)):not(:nth-child(3))::after{content:"LELE ESTÉTICA";position:absolute;top:10px;right:10px;z-index:1;min-width:100px;padding:31px 7px 5px;border:1px solid rgba(89,70,200,.25);border-radius:4px;background-color:rgba(252,252,255,.86);background-image:url("Lele%20Fotos/Emblema%20tribal%20de%20cromo%20azul%20el%C3%A9ctrico.png");background-position:center 4px;background-repeat:no-repeat;background-size:32px 24px;box-shadow:0 2px 8px rgba(24,32,76,.2);color:var(--violeta);font-family:var(--display);font-size:.55rem;font-weight:700;letter-spacing:.08em;line-height:1;text-align:center}
+  .galeria figcaption{position:absolute;left:12px;bottom:10px;z-index:2;font-size:.9rem;font-weight:500;color:var(--blanco);text-shadow:0 1px 4px rgba(24,32,76,.55)}
+
+  /* ----- Antes de tu turno ----- */
+  .reglas{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+  .reglas div{padding:20px 0;border-top:1px solid var(--celeste)}
+  .reglas h3{font-family:var(--display);font-size:1.5rem;font-weight:700;margin-bottom:4px}
+
+  /* ----- Contacto y formulario ----- */
+  .contacto{position:relative;isolation:isolate;background:linear-gradient(135deg,#1734B8,#5946C8 52%,#253FC6);color:var(--blanco)}
+  .contacto::before,.contacto::after{content:"";position:absolute;left:0;right:0;z-index:0;pointer-events:none}
+  .contacto::before{top:0;height:72px;background:linear-gradient(180deg,var(--blanco),transparent)}
+  .contacto::after{bottom:0;height:48px;background:linear-gradient(180deg,transparent,var(--texto))}
+  .contacto>.wrap{position:relative;z-index:1}
+  .contacto h2{color:var(--blanco)}
+  .contacto-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  .contacto .grande{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.1;display:block;text-decoration:none;border-bottom:1px solid var(--celeste);padding:14px 0}
+  .contacto .grande:hover{color:var(--celeste)}
+  .contacto .datos{margin-top:28px;color:var(--hielo)}
+  form label{display:block;font-weight:500;margin-bottom:6px;color:var(--celeste)}
+  form input,form select,form textarea{width:100%;padding:12px;margin-bottom:20px;font:inherit;color:var(--texto);background:var(--blanco);border:0;border-radius:0}
+  form textarea{min-height:110px;resize:vertical}
+  form .btn{margin-top:0;background:var(--azul);color:var(--blanco)}
+  form .btn:hover{background:var(--intermedio);color:var(--blanco)}
+  .nota{font-size:.9rem;color:var(--celeste);margin-top:12px}
+  footer{background:var(--texto);color:var(--celeste);padding:0 0 32px;font-size:.9rem}
+
+  /* ----- Botón flotante de WhatsApp ----- */
+  .wsp{position:fixed;right:20px;bottom:20px;z-index:20;background:var(--azul);color:var(--blanco);padding:14px 22px;font-weight:500;text-decoration:none;box-shadow:0 4px 14px rgba(24,32,76,.3)}
+  .wsp:hover{background:var(--violeta)}
+
+  /* ----- Versión celular (pantallas angostas) ----- */
+  @media(max-width:760px){
+    .burger{display:block}
+    nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--violeta);padding:8px 24px}
+    nav ul.abierto{display:flex}
+    nav ul a{display:block;padding:14px 0;font-size:1.1rem;color:var(--blanco)}
+    .hero::after{display:none}
+    .dos,.reglas,.contacto-grid{grid-template-columns:1fr}
+    .servicios li{grid-template-columns:1fr;gap:4px}
+    .galeria{grid-template-columns:repeat(2,1fr)}
+    section{padding:64px 0}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+
+<body>
+
+<!-- ============ MENÚ SUPERIOR ============ -->
+<header>
+  <div class="wrap">
+    <nav>
+      <!-- EDITAR AQUÍ: nombre que aparece arriba a la izquierda -->
+      <a class="logo" href="#inicio">Lele Estetica</a>
+
+      <!-- Botón "Menú" que solo aparece en el celular -->
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menú</button>
+
+      <!-- EDITAR AQUÍ: links del menú. El texto entre <a> y </a> es lo que se ve.
+           El href="#algo" lleva a la sección con ese id. -->
+      <ul id="menu">
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#trabajos">Trabajos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- ============ PORTADA ============ -->
+  <div class="hero">
+    <div class="wrap">
+      <!-- EDITAR AQUÍ: nombre grande. <br> significa "salto de línea" -->
+      <h1>Lele<br>Estetica</h1>
+      <!-- EDITAR AQUÍ: frase debajo del nombre -->
+      <p class="sub">Tinturas y cortes especiales, hechos a medida.</p>
+
+      <!-- EDITAR AQUÍ: datos rápidos. Cada <div> es un dato (dt = título, dd = valor).
+           Para agregar uno, copiá un <div> completo. -->
+      <dl class="ficha">
+        <div><dt>Especialidad</dt><dd>Color y corte</dd></div>
+        <div><dt>Ciudad</dt><dd>Córdoba, Argentina</dd></div>
+        <div><dt>Atención</dt><dd>Con turno previo</dd></div>
+      </dl>
+      <a class="btn" href="#contacto">Reservar turno</a>
+    </div>
+  </div>
+
+  <!-- ============ SOBRE MÍ ============ -->
+  <section id="sobre-mi">
+    <div class="wrap dos">
+      <div class="retrato">
+        <!-- EDITAR AQUÍ: para poner tu foto, borrá la frase "Tu foto acá" y escribí:
+             <img src="img/retrato.jpg" alt="Nombre, estilista">
+             (la foto debe estar en la carpeta "img" con ese nombre) -->
+        <img src="Lele%20Fotos/Emblema%20tribal%20de%20cromo%20azul%20el%C3%A9ctrico.png" alt="Emblema tribal de cromo azul eléctrico">
+      </div>
+      <div>
+        <h2>Sobre mí</h2>
+        <!-- EDITAR AQUÍ: cada <p> es un párrafo. Reemplazá el texto de ejemplo. -->
+        <p>Soy [Nombre], estilista especializada en color y cortes especiales. Trabajo cada tintura pensando en el tono de piel, el estado del cabello y el estilo de vida de cada persona.</p>
+        <p>Desde rubios platinados hasta fantasía, y cortes con carácter: antes de empezar siempre hablamos de lo que querés y de lo que tu pelo realmente puede lograr.</p>
+        <p>[Agregá acá tu trayectoria: años de experiencia, cursos, marcas con las que trabajás.]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICIOS ============ -->
+  <section id="servicios" class="suave">
+    <div class="wrap">
+      <h2>Servicios</h2>
+      <!-- EDITAR AQUÍ: cada <li> es un servicio y su precio.
+           Para agregar uno, copiá un <li> entero.
+           Para borrar uno, borrá desde <li> hasta </li>. -->
+      <ul class="servicios">
+        <li><strong>Corte masculino</strong><span class="precio">Desde $12.000</span></li>
+        <li><strong>Corte masculino + perfilado de barba</strong><span class="precio">Desde $16.000</span></li>
+        <li><strong>Corte femenino</strong><span class="precio">Desde $20.000</span></li>
+        <li><strong>Alisado</strong><span class="precio">Desde $50.000</span></li>
+        <li><strong>Nutrición</strong><span class="precio">Desde $25.000</span></li>
+        <li><strong>Color</strong><span class="precio">Desde $30.000</span></li>
+        <li><strong>Cobertura de canas</strong><span class="precio">Desde $25.000</span></li>
+        <li><strong>Balayage</strong><span class="precio">Desde $80.000</span></li>
+        <li><strong>Decoloración completa</strong><span class="precio">Desde $100.000</span></li>
+      </ul>
+      <p class="domicilio-nota">Adicional por atención a domicilio: $5.000</p>
+    </div>
+  </section>
+
+  <!-- ============ TRABAJOS (GALERÍA) ============ -->
+  <section id="trabajos">
+    <div class="wrap">
+      <h2>Trabajos</h2>
+      <div class="galeria">
+        <!-- EDITAR AQUÍ: cada <figure> es una foto. Para poner la tuya, agregá
+             <img src="img/trabajo1.jpg" alt="Descripción de la foto">
+             justo antes de <figcaption>. El figcaption es el texto chiquito sobre la foto.
+             Para más fotos, copiá un <figure> entero. -->
+        <figure><img src="Lele%20Fotos/jpg/IMG_0251.jpg" alt="Trabajo de color y estilo 1"><figcaption>Trabajo 1</figcaption></figure>
+        <figure><img src="Lele%20Fotos/jpg/IMG_0765.jpg" alt="Trabajo de color y estilo 2"><figcaption>Trabajo 2</figcaption></figure>
+        <figure><img src="Lele%20Fotos/jpg/IMG_0766.jpg" alt="Trabajo de color y estilo 3"><figcaption>Trabajo 3</figcaption></figure>
+        <figure><img src="Lele%20Fotos/jpg/IMG_1370.jpg" alt="Trabajo de color y estilo 4"><figcaption>Trabajo 4</figcaption></figure>
+        <figure><img src="Lele%20Fotos/jpg/IMG_1705.jpg" alt="Trabajo de color y estilo 5"><figcaption>Trabajo 5</figcaption></figure>
+        <figure><img src="Lele%20Fotos/jpg/IMG_1761.jpg" alt="Trabajo de color y estilo 6"><figcaption>Trabajo 6</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ANTES DE TU TURNO ============ -->
+  <section class="suave">
+    <div class="wrap">
+      <h2>Antes de tu turno</h2>
+      <!-- EDITAR AQUÍ: cada <div> es una regla (h3 = título, p = explicación) -->
+      <div class="reglas">
+        <div><h3>Consulta previa</h3><p>Mandame fotos de tu cabello actual y de lo que buscás para presupuestar y estimar tiempos.</p></div>
+        <div><h3>Seña</h3><p>El turno se confirma con una seña. [Completá monto y forma de pago.]</p></div>
+        <div><h3>Cabello al natural</h3><p>Si tenés tinturas previas, avisame. Cambia el proceso y la duración.</p></div>
+        <div><h3>Cambios de turno</h3><p>Avisá con 48 horas de anticipación para reprogramar sin cargo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACTO + FORMULARIO ============ -->
+  <section id="contacto" class="contacto">
+    <div class="wrap">
+      <h2>Reservá tu turno</h2>
+      <div class="contacto-grid">
+
+        <div>
+          <!-- EDITAR AQUÍ: el link de WhatsApp lo completa el script de abajo con tu número
+               (ver "CONFIGURACIÓN"). Solo cambiá el texto visible. -->
+          <a class="grande" id="link-wsp" href="#">WhatsApp: +54 9 3884 63-6761</a>
+          <!-- EDITAR AQUÍ: cambiá "tuusuario" en el link Y en el texto -->
+          <a class="grande" href="https://www.instagram.com/lelee_esteticaa/">Instagram: @lelee_esteticaa</a>
+          <!-- EDITAR AQUÍ: cambiá el mail en el link (después de mailto:) Y en el texto -->
+          <a class="grande" href="mailto:Lele.burgos1721@gmail.com">Lele.burgos1721@gmail.com</a>
+          <!-- EDITAR AQUÍ: dirección y horarios -->
+          <p class="datos">Dirección: [Calle y número], Córdoba.<br>Lunes a sábado de 10 a 19 h.</p>
+        </div>
+
+        <!-- FORMULARIO: al enviarlo, abre WhatsApp con el mensaje ya escrito.
+             EDITAR AQUÍ: las opciones del desplegable (cada <option> es un servicio). -->
+        <form id="formulario">
+          <label for="nombre">Tu nombre</label>
+          <input id="nombre" name="nombre" type="text" required autocomplete="name">
+
+          <label for="servicio">¿Qué servicio querés?</label>
+          <select id="servicio" name="servicio" required>
+            <option value="">Elegí una opción</option>
+            <option>Corte masculino</option>
+            <option>Corte masculino + perfilado de barba</option>
+            <option>Corte femenino</option>
+            <option>Alisado</option>
+            <option>Nutrición</option>
+            <option>Color</option>
+            <option>Cobertura de canas</option>
+            <option>Balayage</option>
+            <option>Decoloración completa</option>
+            <option>Otro / consulta</option>
+          </select>
+
+          <label for="mensaje">Contame qué buscás y qué día te viene bien</label>
+          <textarea id="mensaje" name="mensaje"></textarea>
+
+          <button class="btn" type="submit">Enviar por WhatsApp</button>
+          <p class="nota">Se abre WhatsApp con tu mensaje listo para enviar. Si tenés fotos de referencia, adjuntalas ahí.</p>
+        </form>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- EDITAR AQUÍ: texto del pie de página -->
+<footer>
+  <div class="wrap">© 2026 Lele Estetica. Todos los derechos reservados.</div>
+</footer>
+
+<!-- Botón flotante: queda fijo en la esquina de la pantalla. El link lo completa el script. -->
+<a class="wsp" id="boton-wsp" href="#" aria-label="Escribir por WhatsApp">WhatsApp</a>
+
+<script>
+  /* ============================================================
+     CONFIGURACIÓN  (EDITAR AQUÍ: es lo más importante)
+     Tu número de WhatsApp, con código de país y área, SOLO números,
+     sin +, sin espacios y sin guiones.
+     Ejemplo para Córdoba, Argentina: 5493511234567
+       54 = Argentina | 9 = celular | 351 = Córdoba | 1234567 = tu número
+  ============================================================ */
+  const NUMERO_WHATSAPP = "5493884636761";
+
+  /* EDITAR AQUÍ: mensaje que se escribe al tocar el botón flotante */
+  const MENSAJE_BOTON = "Hola! Quiero consultar por un turno.";
+
+  /* ----- A partir de acá no hace falta tocar nada ----- */
+  const base = "https://wa.me/" + NUMERO_WHATSAPP;
+
+  // Links de WhatsApp (botón flotante y sección de contacto)
+  document.getElementById("boton-wsp").href = base + "?text=" + encodeURIComponent(MENSAJE_BOTON);
+  document.getElementById("link-wsp").href = base;
+
+  // Formulario: arma el mensaje y abre WhatsApp
+  document.getElementById("formulario").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const f = e.target;
+    const texto =
+      "Hola! Soy " + f.nombre.value + ".\n" +
+      "Quiero reservar: " + f.servicio.value + ".\n" +
+      (f.mensaje.value ? "Detalles: " + f.mensaje.value : "");
+    window.open(base + "?text=" + encodeURIComponent(texto), "_blank");
+  });
+
+  // Menú del celular: abre y cierra
+  const burger = document.getElementById("burger");
+  const menu = document.getElementById("menu");
+  burger.addEventListener("click", function () {
+    const abierto = menu.classList.toggle("abierto");
+    burger.setAttribute("aria-expanded", abierto);
+  });
+  // Se cierra solo al elegir una opción
+  menu.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      menu.classList.remove("abierto");
+      burger.setAttribute("aria-expanded", "false");
+    });
+  });
+</script>
+
+</body>
+</html>
