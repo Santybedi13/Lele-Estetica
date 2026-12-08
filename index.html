@@ -90,6 +90,11 @@
   .servicios .precio{font-family:var(--display);font-size:1.4rem;font-weight:700;color:var(--violeta);white-space:nowrap}
   .domicilio-nota{margin-top:24px;font-weight:500;color:var(--texto)}
 
+  /* ----- Formación ----- */
+  .formacion{list-style:none;border-top:2px solid var(--violeta)}
+  .formacion li{padding:22px 0;border-bottom:1px solid var(--celeste)}
+  .formacion strong{font-family:var(--display);font-size:1.35rem;font-weight:700}
+
   /* ----- Galería ----- */
   .galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:16px} /* 3 columnas; cambiá el 3 por 2 o 4 */
   .galeria figure{aspect-ratio:3/4;background:var(--hielo);overflow:hidden;position:relative}
@@ -160,6 +165,7 @@
            El href="#algo" lleva a la sección con ese id. -->
       <ul id="menu">
         <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#formacion">Formación</a></li>
         <li><a href="#servicios">Servicios</a></li>
         <li><a href="#trabajos">Trabajos</a></li>
         <li><a href="#contacto">Contacto</a></li>
@@ -201,10 +207,22 @@
       <div>
         <h2>Sobre mí</h2>
         <!-- EDITAR AQUÍ: cada <p> es un párrafo. Reemplazá el texto de ejemplo. -->
-        <p>Soy [Nombre], estilista especializada en color y cortes especiales. Trabajo cada tintura pensando en el tono de piel, el estado del cabello y el estilo de vida de cada persona.</p>
-        <p>Desde rubios platinados hasta fantasía, y cortes con carácter: antes de empezar siempre hablamos de lo que querés y de lo que tu pelo realmente puede lograr.</p>
-        <p>[Agregá acá tu trayectoria: años de experiencia, cursos, marcas con las que trabajás.]</p>
+        <p>Mi nombre es Valentina Burgos, tengo 22 años y soy estilista, peluquera, barbera y colorista profesional. Trabajo a domicilio ofreciendo una atención personalizada, enfocada en entender la imagen y el estilo que cada cliente quiere transmitir. </p>
+        <p>Me apasionan las propuestas modernas e innovadoras, saliendo de lo tradicional para crear looks auténticos y adaptados a cada persona. Me adapto al estado y tipo de cabello, priorizando siempre el cuidado capilar y resultados que hagan sentir cómoda y segura a cada persona con su imagen.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ FORMACIÓN ============ -->
+  <section id="formacion" class="suave">
+    <div class="wrap">
+      <h2>Formación</h2>
+        <ul class="formacion">
+          <li><strong>Técnica colorista profesional</strong> — Espacio Set — Finalizado</li>
+          <li><strong>Perfeccionamiento en peluquería masculina, barbería, corte y color</strong> — Espacio Set — En curso</li>
+          <li><strong>Técnica en balayage</strong> — Espacio Set — En curso</li>
+          <li><strong>Secundario completo — Bachiller con orientación en ciencias sociales</strong> — Colegio Santa Bárbara — Egresada en 2021</li>
+        </ul>
     </div>
   </section>
 
